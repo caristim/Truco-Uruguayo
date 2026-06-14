@@ -80,6 +80,75 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--vo);color:var(--cr
 .eb:disabled{opacity:.3;cursor:not-allowed;}
 .ecan{background:none;border:none;color:rgba(255,255,255,.5);font-size:.82rem;cursor:pointer;text-decoration:underline;}
 @media(min-width:480px){body{background:#050f08;}#p-juego,#p-reg{border-left:1px solid var(--vb);border-right:1px solid var(--vb);margin:0 auto;}}
+
+#p-tut{display:none;flex-direction:column;width:100%;max-width:480px;height:100vh;overflow:hidden;background:var(--vo);}
+.tut-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(0,0,0,.45);border-bottom:1px solid var(--vb);flex-shrink:0;}
+.tut-hdr h2{color:var(--do);font-size:1.1rem;}
+.tut-prog{padding:8px 14px;background:rgba(0,0,0,.3);flex-shrink:0;}
+.tut-prog-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-bottom:4px;}
+.tut-barra{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;}
+.tut-bf{height:100%;background:linear-gradient(90deg,var(--do),var(--dc));border-radius:3px;transition:width .4s;}
+.tut-body{flex:1;overflow-y:auto;padding:16px 14px;scrollbar-width:none;}
+.tut-body::-webkit-scrollbar{display:none;}
+.tut-paso{display:none;flex-direction:column;gap:12px;}
+.tut-paso.activo{display:flex;}
+.tut-badge{display:inline-block;background:rgba(201,162,39,.2);border:1px solid var(--do);color:var(--dc);font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:2px;}
+.tut-titulo{font-size:1.25rem;font-weight:700;color:var(--do);line-height:1.2;}
+.tut-txt{font-size:.88rem;line-height:1.75;opacity:.92;}
+.tut-txt strong{color:var(--dc);}
+.tut-box{background:rgba(255,255,255,.05);border:1px solid var(--vb);border-radius:8px;padding:12px 14px;font-size:.84rem;line-height:1.7;}
+.tut-box.tip{border-color:var(--do);background:rgba(201,162,39,.08);}
+.tut-box.tip::before{content:'💡 ';font-size:.9rem;}
+.tut-box.ojo{border-color:#e55;background:rgba(220,50,50,.07);}
+.tut-box.ojo::before{content:'⚠️ ';}
+.tut-box.ok{border-color:#2a9a3a;background:rgba(42,154,58,.08);}
+.tut-box.ok::before{content:'✅ ';}
+.tut-tabla{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:4px;}
+.tut-tabla th{background:rgba(201,162,39,.15);color:var(--dc);padding:5px 7px;text-align:left;font-weight:600;}
+.tut-tabla td{padding:4px 7px;border-top:1px solid rgba(255,255,255,.06);}
+.tut-tabla td:first-child{color:var(--dc);font-weight:700;}
+.tut-cards{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0;}
+.tut-quiz{background:rgba(255,255,255,.04);border:1px solid var(--vb);border-radius:8px;padding:12px;}
+.tut-quiz p{font-size:.86rem;margin-bottom:10px;line-height:1.5;}
+.tut-qopts{display:flex;flex-direction:column;gap:7px;}
+.tut-qbtn{padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:7px;color:var(--cr);font-size:.84rem;cursor:pointer;text-align:left;transition:background .15s;}
+.tut-qbtn:active{transform:scale(.97);}
+.tut-qbtn.correcto{background:rgba(42,154,58,.25);border-color:#2a9a3a;color:#8fe89a;}
+.tut-qbtn.incorrecto{background:rgba(180,30,30,.25);border-color:#c03030;color:#f09090;}
+.tut-feed{font-size:.82rem;margin-top:8px;min-height:18px;font-style:italic;opacity:.85;}
+.tut-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(0,0,0,.35);border-top:1px solid var(--vb);flex-shrink:0;gap:8px;}
+.tut-nav button{padding:10px 18px;border:none;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;}
+.btn-tprev{background:rgba(255,255,255,.1);color:var(--cr);border:1px solid rgba(255,255,255,.2)!important;}
+.btn-tnext{background:linear-gradient(135deg,var(--do),#e8b824);color:#1a1a00;flex:1;}
+.btn-tnext:disabled{opacity:.4;cursor:not-allowed;}
+.tut-step-ind{font-size:.75rem;opacity:.6;white-space:nowrap;}
+@media(min-width:480px){#p-tut{border-left:1px solid var(--vb);border-right:1px solid var(--vb);margin:0 auto;}}
+
+/* ── Animación de reparto ── */
+#deal-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
+#deal-overlay.show{display:flex;}
+.deal-title{color:var(--dc);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:2px;}
+.deal-row{display:flex;gap:8px;justify-content:center;align-items:center;}
+.deal-card{border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.7);opacity:0;transform:translateY(-18px) scale(.85);transition:opacity .3s ease, transform .3s ease;}
+.deal-card.in{opacity:1;transform:translateY(0) scale(1);}
+.deal-card.flip{animation:cardFlip .4s ease forwards;}
+@keyframes cardFlip{
+  0%{transform:rotateY(0deg) scale(1);}
+  50%{transform:rotateY(90deg) scale(.95);}
+  100%{transform:rotateY(0deg) scale(1);}
+}
+
+/* ── Muestra ── */
+#muestra-zona{display:flex;align-items:center;gap:8px;padding:5px 12px;
+  background:rgba(0,0,0,.28);border-bottom:1px solid var(--vb);flex-shrink:0;}
+.muestra-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;opacity:.65;}
+.muestra-piezas{font-size:.72rem;color:var(--dc);opacity:.85;flex:1;text-align:right;}
+/* Muestra en overlay de reparto */
+.deal-muestra-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.deal-muestra-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;
+  color:var(--dc);opacity:.8;}
+.deal-muestra-piezas{font-size:.72rem;color:var(--cr);opacity:.75;text-align:center;
+  max-width:220px;line-height:1.5;}
 </style>
 </head>
 <body>
@@ -89,13 +158,30 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--vo);color:var(--cr
   <div class="lt">TRUCO</div>
   <div class="ls">Uruguayo</div>
   <button class="bini" id="btnJugar">🃏 Jugar ahora</button>
-  <button class="blnk" id="btnRegIni">📖 Ver reglas del juego</button>
+  <button class="blnk" id="btnTutIni" style="margin-top:.5rem">🎓 Tutorial interactivo</button>
+  <button class="blnk" id="btnRegIni" style="margin-top:.3rem">📖 Ver reglas del juego</button>
 </div>
 
-<div id="p-juego">
+<div id="p-juego" style="position:relative">
+  <div id="deal-overlay">
+    <div class="deal-title" id="dealTitle">Repartiendo...</div>
+    <div class="deal-row" id="dealRowM"></div>
+    <div class="deal-muestra-wrap" id="dealMuestraWrap" style="margin:2px 0">
+      <div class="deal-muestra-lbl">MUESTRA</div>
+      <img id="dealMuestraImg" style="width:44px;height:64px;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.7);opacity:0;transition:opacity .4s" alt="muestra"/>
+      <div class="deal-muestra-piezas" id="dealMuestraPiezas"></div>
+    </div>
+    <div style="height:20px;display:flex;align-items:center;justify-content:center"><span style="font-size:.72rem;color:var(--cr);opacity:.6" id="dealManoLbl"></span></div>
+    <div class="deal-row" id="dealRowJ"></div>
+  </div>
   <div class="hdr">
     <span class="hdrt">♠ TRUCO UY</span>
     <button class="bico" id="btnMenu">☰</button>
+  </div>
+  <div id="muestra-zona">
+    <span class="muestra-lbl">Muestra:</span>
+    <img id="muestraImg" style="width:36px;height:52px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.6)" alt="muestra"/>
+    <span class="muestra-piezas" id="muestraPiezas"></span>
   </div>
   <div class="marc">
     <div class="ml">
@@ -142,12 +228,308 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--vo);color:var(--cr
   </div>
 </div>
 
+<!-- ══ TUTORIAL INTERACTIVO ══ -->
+<div id="p-tut">
+  <div class="tut-hdr">
+    <h2>🎓 Tutorial</h2>
+    <button class="bvol" id="btnTutVolver">← Volver</button>
+  </div>
+  <div class="tut-prog">
+    <div class="tut-prog-lbl">Progreso: <span id="tutPasoLbl">1 / 12</span></div>
+    <div class="tut-barra"><div class="tut-bf" id="tutBf" style="width:8%"></div></div>
+  </div>
+  <div class="tut-body" id="tutBody">
+
+    <!-- PASO 1: Introducción -->
+    <div class="tut-paso activo" id="tp1">
+      <div><span class="tut-badge">Paso 1 de 12</span></div>
+      <div class="tut-titulo">¿Qué es el Truco Uruguayo?</div>
+      <div class="tut-txt">El Truco es el juego de cartas más popular del Uruguay. Se juega con <strong>baraja española de 40 cartas</strong> (sin 8 ni 9) y combina habilidad, estrategia y algo de farol (mentir).</div>
+      <div class="tut-txt">El objetivo es llegar a <strong>30 puntos</strong> antes que tu rival. Los puntos se obtienen ganando manos de cartas (Truco) y apostando sobre el valor de tu mano (Envido y Flor).</div>
+      <div class="tut-box tip">En este tutorial vas a aprender a jugar paso a paso, con ejemplos reales y preguntas para practicar.</div>
+    </div>
+
+    <!-- PASO 2: El mazo -->
+    <div class="tut-paso" id="tp2">
+      <div><span class="tut-badge">Paso 2 de 12</span></div>
+      <div class="tut-titulo">El mazo español</div>
+      <div class="tut-txt">La baraja española tiene <strong>4 palos</strong> y 10 valores cada uno (1 al 7, Sota=10, Caballo=11, Rey=12):</div>
+      <table class="tut-tabla">
+        <tr><th>Palo</th><th>Símbolo</th><th>Color</th></tr>
+        <tr><td>Espadas</td><td>⚔️</td><td>Negro</td></tr>
+        <tr><td>Bastos</td><td>🪵</td><td>Marrón</td></tr>
+        <tr><td>Copas</td><td>🏆</td><td>Rojo</td></tr>
+        <tr><td>Oros</td><td>🌟</td><td>Dorado</td></tr>
+      </table>
+      <div class="tut-txt">A cada jugador se le reparten <strong>3 cartas</strong> por mano. El que es <strong>mano</strong> (indicado por el punto dorado ●) juega primero y gana los empates.</div>
+      <div class="tut-box tip">Las figuras 10, 11 y 12 valen <strong>0 puntos</strong> para el Envido, pero son cartas válidas para el Truco.</div>
+    </div>
+
+    <!-- PASO 3: Jerarquía del Truco -->
+    <div class="tut-paso" id="tp5">
+      <div><span class="tut-badge">Paso 5 de 14</span></div>
+      <div class="tut-titulo">Jerarquía del Truco</div>
+      <div class="tut-txt">En el Truco las cartas <strong>no siguen su valor numérico</strong>. Hay un orden especial de mayor a menor:</div>
+      <table class="tut-tabla">
+        <tr><th>Pos.</th><th>Carta</th><th>Apodo</th></tr>
+        <tr><td>1°</td><td>As de espadas</td><td>El macho</td></tr>
+        <tr><td>2°</td><td>As de bastos</td><td>El basto</td></tr>
+        <tr><td>3°</td><td>7 de espadas</td><td>El siete</td></tr>
+        <tr><td>4°</td><td>7 de oros</td><td>El siete de oros</td></tr>
+        <tr><td>5°-6°</td><td>Todos los 3 y 2</td><td>—</td></tr>
+        <tr><td>7°</td><td>As de copas y oros</td><td>—</td></tr>
+        <tr><td>8°-10°</td><td>Sota, Caballo, Rey</td><td>Figuras</td></tr>
+        <tr><td>11°</td><td>7 de copas y bastos</td><td>—</td></tr>
+        <tr><td>12°-14°</td><td>6, 5, 4</td><td>Las peores</td></tr>
+      </table>
+      <div class="tut-box ojo">Las 4 cartas más poderosas son el As de espadas, As de bastos, 7 de espadas y 7 de oros. ¡Memorizalas!</div>
+    </div>
+
+    <!-- PASO 4: Cómo se juega una mano -->
+    <div class="tut-paso" id="tp6">
+      <div><span class="tut-badge">Paso 6 de 14</span></div>
+      <div class="tut-titulo">Cómo se juega una mano</div>
+      <div class="tut-txt">Cada mano se juega en <strong>hasta 3 rondas</strong>. En cada ronda, ambos jugadores tiran una carta. La carta de mayor jerarquía gana esa ronda.</div>
+      <div class="tut-box ok">Gana la mano quien gane <strong>2 rondas de 3</strong>.</div>
+      <div class="tut-txt">Reglas especiales de empate:</div>
+      <table class="tut-tabla">
+        <tr><th>Situación</th><th>Resultado</th></tr>
+        <tr><td>1ª ronda empatada</td><td>Gana quien gane la 2ª</td></tr>
+        <tr><td>1ª empatada, 2ª empatada</td><td>Gana el mano</td></tr>
+        <tr><td>1ª ganada, 2ª empatada</td><td>Gana quien ganó la 1ª</td></tr>
+        <tr><td>Todo empatado (3 empates)</td><td>Gana el mano</td></tr>
+      </table>
+      <div class="tut-box tip">Si ganás la 1ª ronda y empatan la 2ª, ya ganás la mano. No hace falta jugar la 3ª.</div>
+    </div>
+
+
+    <!-- PASO 3: La Muestra -->
+    <div class="tut-paso" id="tp3">
+      <div><span class="tut-badge">Paso 3 de 14</span></div>
+      <div class="tut-titulo">La Muestra 🃏</div>
+      <div class="tut-txt">La principal diferencia del Truco Uruguayo con otras variantes es la <strong>carta muestra</strong>. Al repartir las 3 cartas a cada jugador, se da vuelta <strong>una carta extra</strong> boca arriba sobre la mesa — esa es la muestra.</div>
+      <div class="tut-box ok">La muestra define el palo de las <strong>piezas</strong>: las cartas más poderosas de esa mano. ¡Cambia en cada mano!</div>
+      <div class="tut-txt">El palo de la muestra convierte a 5 cartas en piezas (las más fuertes del juego), en este orden:</div>
+      <table class="tut-tabla">
+        <tr><th>Pieza</th><th>Valor para flor/envido</th></tr>
+        <tr><td>2 del palo muestra</td><td>30 pts ⭐⭐⭐</td></tr>
+        <tr><td>4 del palo muestra</td><td>29 pts ⭐⭐⭐</td></tr>
+        <tr><td>5 del palo muestra</td><td>28 pts ⭐⭐</td></tr>
+        <tr><td>Caballo (11) del palo muestra</td><td>27 pts ⭐⭐</td></tr>
+        <tr><td>Sota (10) del palo muestra</td><td>27 pts ⭐⭐</td></tr>
+      </table>
+      <div class="tut-box tip"><strong>Regla del 12:</strong> Si la muestra misma es una pieza (ej. el 2 de oros), el Rey (12) del mismo palo ocupa su lugar como pieza con ese valor.</div>
+      <div class="tut-box ojo">Las piezas son las cartas más fuertes en la jerarquía del Truco <em>y</em> valen más puntos para el Envido y la Flor. ¡Tener piezas es clave!</div>
+    </div>
+
+
+    <!-- PASO 4: Jerarquía con muestra + Quiz -->
+    <div class="tut-paso" id="tp4">
+      <div><span class="tut-badge">Paso 4 de 14 — Práctica</span></div>
+      <div class="tut-titulo">La muestra en acción</div>
+      <div class="tut-txt">Ejemplo: la muestra es el <strong>6 de copas</strong>. Entonces las piezas son el <strong>2, 4, 5, Caballo y Sota de copas</strong> (en ese orden). Todas las cartas de copas se vuelven más valiosas.</div>
+      <div class="tut-box ok">Las <strong>matas</strong> (As♠, As♣, 7♠, 7♦) siempre son fuertes en el Truco, independientemente de la muestra.</div>
+      <div class="tut-txt">El orden de jerarquía queda así (de mayor a menor):</div>
+      <table class="tut-tabla">
+        <tr><th>Pos.</th><th>Carta</th></tr>
+        <tr><td>1°-5°</td><td><strong>Piezas del palo muestra</strong> (2 → 4 → 5 → C → S)</td></tr>
+        <tr><td>6°</td><td>As de espadas (mata fija)</td></tr>
+        <tr><td>7°</td><td>As de bastos (mata fija)</td></tr>
+        <tr><td>8°</td><td>7 de espadas (mata fija)</td></tr>
+        <tr><td>9°</td><td>7 de oros (mata fija)</td></tr>
+        <tr><td>10°+</td><td>3, 2, As♥♦, Figuras, 7♥♣, 6, 5, 4 (del resto de palos)</td></tr>
+      </table>
+      <div class="tut-quiz" style="margin-top:10px">
+        <p>La muestra es el <strong>3 de bastos</strong>. ¿Cuál es la carta más poderosa de esa mano?</p>
+        <div class="tut-qopts" id="qopts7">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,7)">As de espadas — siempre es la más fuerte</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,7)">2 de bastos — es la 1ª pieza del palo muestra</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,7)">3 de bastos — es la muestra misma</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,7)">7 de espadas — siempre es fuerte</button>
+        </div>
+        <div class="tut-feed" id="feed7"></div>
+      </div>
+      <div class="tut-quiz" style="margin-top:10px">
+        <p>La muestra es el <strong>2 de oros</strong>. ¿Cuál carta ocupa el lugar del 2 como pieza?</p>
+        <div class="tut-qopts" id="qopts8">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,8)">El As de oros</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,8)">El 4 de oros — siguiente pieza</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,8)">El Rey (12) de oros — regla del 12</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,8)">Nadie — no hay reemplazo</button>
+        </div>
+        <div class="tut-feed" id="feed8"></div>
+      </div>
+    </div>
+
+    <!-- PASO 5: El Truco (canto) -->
+    <div class="tut-paso" id="tp7">
+      <div><span class="tut-badge">Paso 7 de 14</span></div>
+      <div class="tut-titulo">Cantar el Truco</div>
+      <div class="tut-txt">En cualquier momento de la mano, podés <strong>cantar Truco</strong> para aumentar los puntos en juego. El rival debe responder:</div>
+      <table class="tut-tabla">
+        <tr><th>Canto</th><th>Quiero</th><th>No quiero</th></tr>
+        <tr><td>Truco</td><td>2 pts al ganador</td><td>1 pt al cantador</td></tr>
+        <tr><td>Retruco</td><td>3 pts al ganador</td><td>2 pts al cantador</td></tr>
+        <tr><td>Vale 4</td><td>4 pts al ganador</td><td>3 pts al cantador</td></tr>
+      </table>
+      <div class="tut-txt">La escala sube así: <strong>Truco → Retruco → Vale 4</strong>. Solo podés subir el canto en respuesta al rival.</div>
+      <div class="tut-box tip">Si te cantan Truco y tenés cartas muy buenas, respondé <strong>Retruco</strong> en vez de Quiero. Así subís la apuesta y presionás al rival.</div>
+      <div class="tut-box ojo">Si te cantan Truco y decís No quiero, perdés 1 punto pero no arriesgás más. A veces conviene.</div>
+    </div>
+
+    <!-- PASO 6: Quiz Truco -->
+    <div class="tut-paso" id="tp8">
+      <div><span class="tut-badge">Paso 6 de 12 — Práctica</span></div>
+      <div class="tut-titulo">¿Entendiste el Truco?</div>
+      <div class="tut-quiz">
+        <p>Tenés el <strong>As de espadas</strong> (la mejor carta del juego). La máquina te canta <strong>Truco</strong>. ¿Qué conviene hacer?</p>
+        <div class="tut-qopts" id="qopts1">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,1)">❌ No quiero — prefiero no arriesgar</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,1)">✅ Retruco — tengo carta muy fuerte, subo la apuesta</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,1)">⚪ Quiero — acepto los 2 puntos</button>
+        </div>
+        <div class="tut-feed" id="feed1"></div>
+      </div>
+      <div class="tut-quiz" style="margin-top:10px">
+        <p>La máquina canta <strong>Truco</strong>, vos respondés <strong>Retruco</strong> y ella dice <strong>Vale 4</strong>. Vos decís <strong>No quiero</strong>. ¿Cuántos puntos gana la máquina?</p>
+        <div class="tut-qopts" id="qopts2">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,2)">1 punto</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,2)">2 puntos</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,2)">3 puntos</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,2)">4 puntos</button>
+        </div>
+        <div class="tut-feed" id="feed2"></div>
+      </div>
+    </div>
+
+    <!-- PASO 7: El Envido -->
+    <div class="tut-paso" id="tp9">
+      <div><span class="tut-badge">Paso 9 de 14</span></div>
+      <div class="tut-titulo">El Envido</div>
+      <div class="tut-txt">El Envido es una apuesta sobre el <strong>valor de tu mano</strong>. Se canta <strong>antes de tirar la primera carta</strong> de la mano.</div>
+      <div class="tut-txt"><strong>¿Cómo se calcula?</strong> Tomás las 2 mejores cartas del <em>mismo palo</em> y sumás sus valores (1 al 7). Si tenés 2 del mismo palo, sumás 20 + esos valores.</div>
+      <div class="tut-box ok">Ejemplo: tenés 5 de oros, 6 de oros y 3 de espadas → Envido = 20 + 6 + 5 = <strong>31 puntos</strong></div>
+      <div class="tut-box tip">Ejemplo sin pares: tenés 4 de espadas, 5 de copas, 7 de bastos → Envido = el mejor individual = <strong>7 puntos</strong></div>
+      <table class="tut-tabla" style="margin-top:8px">
+        <tr><th>Canto</th><th>Quiero</th><th>No quiero</th></tr>
+        <tr><td>Envido</td><td>2 pts al ganador</td><td>1 pt al cantador</td></tr>
+        <tr><td>Envido Envido</td><td>4 pts al ganador</td><td>2 pts al cantador</td></tr>
+        <tr><td>Real Envido</td><td>3 pts al ganador</td><td>1 pt al cantador</td></tr>
+        <tr><td>Falta Envido</td><td>Lo que le falta al perdedor para 30</td><td>2 pts al cantador</td></tr>
+      </table>
+    </div>
+
+    <!-- PASO 8: Quiz Envido -->
+    <div class="tut-paso" id="tp10">
+      <div><span class="tut-badge">Paso 8 de 12 — Práctica</span></div>
+      <div class="tut-titulo">¿Cuánto vale tu envido?</div>
+      <div class="tut-quiz">
+        <p>Tenés estas 3 cartas: <strong>7 de copas, 6 de copas, 3 de espadas</strong>. ¿Cuánto vale tu envido?</p>
+        <div class="tut-qopts" id="qopts3">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,3)">16 puntos</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,3)">33 puntos (20+7+6)</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,3)">7 puntos</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,3)">23 puntos</button>
+        </div>
+        <div class="tut-feed" id="feed3"></div>
+      </div>
+      <div class="tut-quiz" style="margin-top:10px">
+        <p>Vas ganando 28 pts, la máquina 27 pts. La máquina te canta <strong>Falta Envido</strong> y vos ganás el envido. ¿Cuántos puntos ganás?</p>
+        <div class="tut-qopts" id="qopts4">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,4)">2 puntos</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,4)">3 puntos (los que le faltaban a la máquina)</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,4)">4 puntos</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,4)">30 puntos</button>
+        </div>
+        <div class="tut-feed" id="feed4"></div>
+      </div>
+    </div>
+
+    <!-- PASO 9: La Flor -->
+    <div class="tut-paso" id="tp11">
+      <div><span class="tut-badge">Paso 11 de 14</span></div>
+      <div class="tut-titulo">La Flor</div>
+      <div class="tut-txt">La Flor es especial: la tenés cuando tus <strong>3 cartas son del mismo palo</strong>. Si la tenés, <strong>es obligatorio cantarla</strong> antes de jugar cualquier carta (y antes del envido).</div>
+      <div class="tut-txt"><strong>¿Cómo se calcula?</strong> Igual que el envido pero con las 3 cartas: 20 + suma de los 3 valores.</div>
+      <div class="tut-box ok">Ejemplo: 3, 5 y 7 de bastos → Flor = 20 + 3 + 5 + 7 = <strong>35 puntos</strong></div>
+      <table class="tut-tabla" style="margin-top:8px">
+        <tr><th>Canto</th><th>Quiero</th><th>No quiero</th></tr>
+        <tr><td>Flor</td><td>3 pts al ganador</td><td>2 pts al cantador</td></tr>
+        <tr><td>Contraflor</td><td>6 pts al ganador</td><td>3 pts al cantador</td></tr>
+        <tr><td>Contraflor al Resto</td><td>Todo lo que falta para ganar</td><td>—</td></tr>
+      </table>
+      <div class="tut-box ojo">Si tenés flor y no la cantás, podés perder la mano automáticamente. ¡Nunca te olvides!</div>
+      <div class="tut-box tip">La Contraflor solo se puede cantar si <strong>ambos jugadores tienen flor</strong>.</div>
+    </div>
+
+    <!-- PASO 10: Estrategia y el mazo -->
+    <div class="tut-paso" id="tp12">
+      <div><span class="tut-badge">Paso 12 de 14</span></div>
+      <div class="tut-titulo">Estrategia básica</div>
+      <div class="tut-txt">Algunos consejos clave para jugar mejor:</div>
+      <div class="tut-box ok"><strong>Guardá las buenas cartas:</strong> en la primera ronda, tirá una carta mediana. Guardá tus mejores cartas para cuando más importen.</div>
+      <div class="tut-box ok"><strong>El farol (mentir):</strong> podés cantar Truco aunque no tengas buenas cartas. Si el rival dice No quiero, ganás igual. ¡Pero cuidado si dice Quiero!</div>
+      <div class="tut-box ok"><strong>Ir al mazo:</strong> si ves que vas a perder la mano y el rival cantó Truco, a veces conviene irte al mazo (rendirte) para no perder más puntos.</div>
+      <div class="tut-box tip"><strong>Orden de cantos:</strong> Flor → Envido → Truco. El envido y la flor <em>siempre</em> van antes de tirar la primera carta.</div>
+      <div class="tut-box ojo"><strong>Atención al puntaje:</strong> si tu rival está cerca de 30, el Falta Envido puede ser decisivo. Cantalo con un buen envido (25+).</div>
+    </div>
+
+    <!-- PASO 11: Quiz estrategia -->
+    <div class="tut-paso" id="tp13">
+      <div><span class="tut-badge">Paso 11 de 12 — Práctica</span></div>
+      <div class="tut-titulo">Situaciones reales</div>
+      <div class="tut-quiz">
+        <p>Es tu turno. Tenés <strong>As de espadas, 4 de copas y 5 de bastos</strong>. La máquina no cantó nada todavía. ¿Qué hacés primero?</p>
+        <div class="tut-qopts" id="qopts5">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,5)">Tiro el As de espadas para ganar la primera ronda</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,5)">Canto Truco aprovechando que tengo el As de espadas</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,5)">Tiro el 4 de copas para guardar el As</button>
+        </div>
+        <div class="tut-feed" id="feed5"></div>
+      </div>
+      <div class="tut-quiz" style="margin-top:10px">
+        <p>Tenés <strong>3 de oros, 6 de oros y 1 de oros</strong>. ¿Qué cantás primero?</p>
+        <div class="tut-qopts" id="qopts6">
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,6)">Envido — tengo buen puntaje (20+6+3=29)</button>
+          <button class="tut-qbtn" data-ok="0" onclick="qResp(this,6)">Truco — el 3 y el 1 son cartas fuertes</button>
+          <button class="tut-qbtn" data-ok="1" onclick="qResp(this,6)">Flor — tengo las 3 del mismo palo, es obligatorio</button>
+        </div>
+        <div class="tut-feed" id="feed6"></div>
+      </div>
+    </div>
+
+    <!-- PASO 12: Fin del tutorial -->
+    <div class="tut-paso" id="tp14">
+      <div><span class="tut-badge">Paso 14 de 14</span></div>
+      <div class="tut-titulo">¡Estás listo para jugar! 🎉</div>
+      <div class="tut-txt">Repasemos todo lo que aprendiste:</div>
+      <div class="tut-box ok"><strong>El mazo:</strong> 40 cartas españolas, 4 palos, valores 1-7 y figuras (10,11,12)</div>
+      <div class="tut-box ok"><strong>La Muestra:</strong> carta dada vuelta al repartir. Define las <strong>piezas</strong> (2,4,5,C,S del palo muestra) — las más fuertes de esa mano. ¡Cambia cada mano!</div>
+      <div class="tut-box ok"><strong>Jerarquía:</strong> Piezas del palo muestra → As♠ → As♣ → 7♠ → 7♦ → 3s → 2s → As♥♦ → Figuras → 7♥♣ → 6 → 5 → 4</div>
+      <div class="tut-box ok"><strong>Truco:</strong> ganá 2 de 3 rondas. Podés subir la apuesta con Truco → Retruco → Vale 4</div>
+      <div class="tut-box ok"><strong>Envido:</strong> apostá sobre tus puntos (20 + tus 2 mejores del mismo palo). Va ANTES de la 1ª carta</div>
+      <div class="tut-box ok"><strong>Flor:</strong> 3 cartas del mismo palo. Obligatoria. Va ANTES que el envido</div>
+      <div class="tut-box tip">La mejor manera de aprender es <strong>jugando</strong>. No te preocupes si te equivocás al principio — la práctica hace al maestro.</div>
+      <div style="text-align:center;margin-top:8px">
+        <button class="bini" id="btnTutJugar" style="font-size:1rem;padding:.8rem 2rem">🃏 ¡A jugar!</button>
+      </div>
+    </div>
+
+  </div><!-- fin tut-body -->
+  <div class="tut-nav">
+    <button class="ba btn-tprev" id="btnTPrev">← Anterior</button>
+    <span class="tut-step-ind" id="tutInd">1 / 12</span>
+    <button class="ba btn-tnext" id="btnTNext">Siguiente →</button>
+  </div>
+</div>
+
 <div class="modal" id="mmenu">
   <div class="mbox"><h3>⏸ Menú</h3>
     <div class="mops">
       <button id="mcCont" style="background:#1e6b2a;color:white">▶ Continuar</button>
       <button id="mcNuevo" style="background:#7a6a15;color:#f5e6c8">🔄 Nueva partida</button>
       <button id="mcReg" style="background:rgba(255,255,255,.1);color:#f5e6c8;border:1px solid #2d6b40">📖 Reglas</button>
+      <button id="mcTut" style="background:rgba(255,255,255,.1);color:#f5e6c8;border:1px solid #2d6b40">🎓 Tutorial</button>
     </div>
   </div>
 </div>
@@ -284,72 +666,192 @@ function posiciones(v){
 
 function figSota(palo,w,h){
   var col=palo==='espadas'||palo==='bastos'?N:R;
-  var vest=palo==='espadas'?'#1a2870':palo==='bastos'?'#1a5c1a':palo==='copas'?'#9b0010':'#8b6100';
-  var cx=w/2, cy=h/2;
+  var v1=palo==='espadas'?'#1e3080':palo==='bastos'?'#1a5520':palo==='copas'?'#8b0010':'#7a5500';
+  var v2=palo==='espadas'?'#c8a020':palo==='bastos'?'#c8a020':palo==='copas'?'#c8a020':'#8b0010';
+  var sk='#f2c98a', sk2='#e0b070';
+  var cx=w*.5, bx=w*.46;
   return ''
-    // fondo decorativo
-    +'<rect x="'+(w*.1)+'" y="'+(h*.08)+'" width="'+(w*.8)+'" height="'+(h*.84)+'" fill="'+vest+'18" rx="3" stroke="'+vest+'55" stroke-width=".7"/>'
-    // línea de suelo
-    +'<line x1="'+(w*.14)+'" y1="'+(h*.88)+'" x2="'+(w*.86)+'" y2="'+(h*.88)+'" stroke="'+col+'" stroke-width=".8" opacity=".4"/>'
-    // piernas
-    +'<line x1="'+(cx-w*.07)+'" y1="'+(h*.73)+'" x2="'+(cx-w*.1)+'" y2="'+(h*.87)+'" stroke="'+vest+'" stroke-width="'+(w*.09)+'" stroke-linecap="round"/>'
-    +'<line x1="'+(cx+w*.07)+'" y1="'+(h*.73)+'" x2="'+(cx+w*.12)+'" y2="'+(h*.87)+'" stroke="'+vest+'" stroke-width="'+(w*.09)+'" stroke-linecap="round"/>'
-    // zapatos
-    +'<ellipse cx="'+(cx-w*.1)+'" cy="'+(h*.875)+'" rx="'+(w*.07)+'" ry="'+(h*.025)+'" fill="'+N+'"/>'
-    +'<ellipse cx="'+(cx+w*.12)+'" cy="'+(h*.875)+'" rx="'+(w*.07)+'" ry="'+(h*.025)+'" fill="'+N+'"/>'
-    // cuerpo / túnica
-    +'<path d="M'+(cx-w*.18)+','+(h*.36)+' Q'+(cx-w*.22)+','+(h*.55)+' '+(cx-w*.14)+','+(h*.73)+' L'+(cx+w*.14)+','+(h*.73)+' Q'+(cx+w*.22)+','+(h*.55)+' '+(cx+w*.18)+','+(h*.36)+'Z" fill="'+vest+'" stroke="'+col+'" stroke-width=".8"/>'
-    // cinto
-    +'<rect x="'+(cx-w*.19)+'" y="'+(h*.54)+'" width="'+(w*.38)+'" height="'+(h*.055)+'" fill="'+col+'" opacity=".6"/>'
+    // ── fondo decorativo interior ──
+    +'<rect x="'+(w*.07)+'" y="'+(h*.06)+'" width="'+(w*.86)+'" height="'+(h*.87)+'" rx="4" fill="'+v1+'14" stroke="'+v1+'44" stroke-width=".8"/>'
+    // ── suelo con línea ──
+    +'<line x1="'+(w*.1)+'" y1="'+(h*.91)+'" x2="'+(w*.9)+'" y2="'+(h*.91)+'" stroke="'+col+'" stroke-width=".7" opacity=".35"/>'
+
+    // ══ PIERNAS Y BOTAS (dibujadas primero = atrás) ══
+    // muslo izquierdo (atrás)
+    +'<path d="M'+(bx-w*.04)+','+(h*.67)+' Q'+(bx-w*.08)+','+(h*.76)+' '+(bx-w*.09)+','+(h*.85)+' L'+(bx+w*.01)+','+(h*.85)+' Q'+(bx+w*.02)+','+(h*.76)+' '+(bx+w*.06)+','+(h*.67)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // bota izquierda (atrás)
+    +'<path d="M'+(bx-w*.1)+','+(h*.84)+' Q'+(bx-w*.11)+','+(h*.91)+' '+(bx-w*.04)+','+(h*.93)+' L'+(bx+w*.04)+','+(h*.93)+' Q'+(bx+w*.04)+','+(h*.86)+' '+(bx+w*.02)+','+(h*.84)+'Z" fill="#2a1a0a" stroke="#111" stroke-width=".7"/>'
+    // muslo derecho (adelante)
+    +'<path d="M'+(bx+w*.04)+','+(h*.67)+' Q'+(bx+w*.1)+','+(h*.76)+' '+(bx+w*.12)+','+(h*.85)+' L'+(bx+w*.22)+','+(h*.85)+' Q'+(bx+w*.2)+','+(h*.76)+' '+(bx+w*.14)+','+(h*.67)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // bota derecha (adelante)
+    +'<path d="M'+(bx+w*.1)+','+(h*.84)+' Q'+(bx+w*.09)+','+(h*.91)+' '+(bx+w*.16)+','+(h*.93)+' L'+(bx+w*.26)+','+(h*.93)+' Q'+(bx+w*.27)+','+(h*.87)+' '+(bx+w*.23)+','+(h*.84)+'Z" fill="#2a1a0a" stroke="#111" stroke-width=".7"/>'
+
+    // ══ CUERPO / JUBÓN ══
+    // jubón principal
+    +'<path d="M'+(bx-w*.1)+','+(h*.35)+' Q'+(bx-w*.16)+','+(h*.5)+' '+(bx-w*.1)+','+(h*.67)+' L'+(bx+w*.22)+','+(h*.67)+' Q'+(bx+w*.26)+','+(h*.5)+' '+(bx+w*.18)+','+(h*.35)+'Z" fill="'+v1+'" stroke="'+col+'" stroke-width=".9"/>'
+    // franja central del jubón
+    +'<rect x="'+(bx+w*.04)+'" y="'+(h*.35)+'" width="'+(w*.06)+'" height="'+(h*.32)+'" fill="'+v2+'" opacity=".7"/>'
+    // cinto / faja
+    +'<path d="M'+(bx-w*.11)+','+(h*.57)+' L'+(bx+w*.23)+','+(h*.57)+' L'+(bx+w*.22)+','+(h*.63)+' L'+(bx-w*.1)+','+(h*.63)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".5"/>'
+    // hebilla del cinto
+    +'<rect x="'+(bx+w*.06)+'" y="'+(h*.575)+'" width="'+(w*.06)+'" height="'+(h*.044)+'" rx="2" fill="'+col+'" opacity=".8"/>'
+
+    // ══ MANGAS ══
+    // manga izquierda (abombada, atrás)
+    +'<path d="M'+(bx-w*.1)+','+(h*.36)+' Q'+(bx-w*.26)+','+(h*.38)+' '+(bx-w*.24)+','+(h*.52)+' Q'+(bx-w*.22)+','+(h*.58)+' '+(bx-w*.1)+','+(h*.52)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".7"/>'
+    // antebrazo izq (sosteniendo algo en la cadera)
+    +'<path d="M'+(bx-w*.24)+','+(h*.52)+' Q'+(bx-w*.28)+','+(h*.58)+' '+(bx-w*.2)+','+(h*.63)+' L'+(bx-w*.14)+','+(h*.6)+' Q'+(bx-w*.16)+','+(h*.54)+' '+(bx-w*.18)+','+(h*.5)+'Z" fill="'+sk2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // manga derecha (abombada, adelante) — sostiene el atributo
+    +'<path d="M'+(bx+w*.18)+','+(h*.36)+' Q'+(bx+w*.34)+','+(h*.34)+' '+(bx+w*.36)+','+(h*.48)+' Q'+(bx+w*.32)+','+(h*.56)+' '+(bx+w*.2)+','+(h*.52)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".7"/>'
+    // antebrazo der extendido hacia atributo
+    +'<path d="M'+(bx+w*.34)+','+(h*.46)+' Q'+(bx+w*.42)+','+(h*.48)+' '+(bx+w*.44)+','+(h*.54)+' L'+(bx+w*.38)+','+(h*.58)+' Q'+(bx+w*.34)+','+(h*.54)+' '+(bx+w*.3)+','+(h*.52)+'Z" fill="'+sk2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // mano derecha
+    +'<ellipse cx="'+(bx+w*.45)+'" cy="'+(h*.56)+'" rx="'+(w*.05)+'" ry="'+(h*.035)+'" fill="'+sk+'" stroke="'+col+'" stroke-width=".5"/>'
+
+    // ══ ATRIBUTO DEL PALO (sostenido adelante) ══
+    +atrib(palo, bx+w*.5, h*.45, w*.11)
+
+    // ══ CUELLO Y CABEZA ══
     // cuello
-    +'<rect x="'+(cx-w*.06)+'" y="'+(h*.28)+'" width="'+(w*.12)+'" height="'+(h*.08)+'" fill="#f5d5a0"/>'
-    // cabeza
-    +'<ellipse cx="'+cx+'" cy="'+(h*.23)+'" rx="'+(w*.12)+'" ry="'+(h*.09)+'" fill="#f5d5a0" stroke="'+col+'" stroke-width=".6"/>'
-    // pelo/gorra de sota
-    +'<ellipse cx="'+cx+'" cy="'+(h*.16)+'" rx="'+(w*.12)+'" ry="'+(h*.055)+'" fill="'+col+'"/>'
-    +'<rect x="'+(cx-w*.14)+'" y="'+(h*.18)+'" width="'+(w*.28)+'" height="'+(h*.03)+'" fill="'+col+'"/>'
-    // cara: ojo
-    +'<circle cx="'+(cx+w*.04)+'" cy="'+(h*.22)+'" r="'+(w*.02)+'" fill="'+N+'"/>'
-    // brazo derecho con atributo
-    +'<line x1="'+(cx+w*.17)+'" y1="'+(h*.42)+'" x2="'+(cx+w*.3)+'" y2="'+(h*.56)+'" stroke="'+vest+'" stroke-width="'+(w*.07)+'" stroke-linecap="round"/>'
-    // atributo (símbolo del palo)
-    +atrib(palo, cx+w*.3, h*.58, w*.11)
-    // brazo izquierdo (estático en cadera)
-    +'<line x1="'+(cx-w*.17)+'" y1="'+(h*.42)+'" x2="'+(cx-w*.27)+'" y2="'+(h*.5)+'" stroke="'+vest+'" stroke-width="'+(w*.07)+'" stroke-linecap="round"/>';
+    +'<rect x="'+(bx+w*.05)+'" y="'+(h*.27)+'" width="'+(w*.1)+'" height="'+(h*.09)+'" rx="2" fill="'+sk+'" stroke="'+sk2+'" stroke-width=".5"/>'
+    // cabeza (vista de 3/4)
+    +'<path d="M'+(bx)+','+(h*.14)+' Q'+(bx-w*.02)+','+(h*.1)+' '+(bx+w*.08)+','+(h*.1)+' Q'+(bx+w*.2)+','+(h*.1)+' '+(bx+w*.2)+','+(h*.2)+' Q'+(bx+w*.2)+','+(h*.3)+' '+(bx+w*.1)+','+(h*.32)+' Q'+(bx)+','+(h*.32)+' '+(bx-w*.02)+','+(h*.26)+' Q'+(bx-w*.04)+','+(h*.2)+' '+(bx)+','+(h*.14)+'Z" fill="'+sk+'" stroke="'+sk2+'" stroke-width=".8"/>'
+    // oreja
+    +'<ellipse cx="'+(bx)+'" cy="'+(h*.22)+'" rx="'+(w*.03)+'" ry="'+(h*.04)+'" fill="'+sk2+'" stroke="'+sk2+'" stroke-width=".5"/>'
+    // ojo
+    +'<ellipse cx="'+(bx+w*.08)+'" cy="'+(h*.2)+'" rx="'+(w*.025)+'" ry="'+(h*.016)+'" fill="#2a1a00"/>'
+    +'<circle cx="'+(bx+w*.09)+'" cy="'+(h*.2)+'" r="'+(w*.006)+'" fill="#fff" opacity=".7"/>'
+    // nariz
+    +'<path d="M'+(bx+w*.13)+','+(h*.2)+' Q'+(bx+w*.16)+','+(h*.23)+' '+(bx+w*.13)+','+(h*.25)+'" fill="none" stroke="'+sk2+'" stroke-width=".8"/>'
+    // boca
+    +'<path d="M'+(bx+w*.07)+','+(h*.27)+' Q'+(bx+w*.11)+','+(h*.29)+' '+(bx+w*.14)+','+(h*.27)+'" fill="none" stroke="#c07050" stroke-width=".9"/>'
+    // pelo (flequillo y parte trasera, estilo paje medieval)
+    +'<path d="M'+(bx-w*.01)+','+(h*.14)+' Q'+(bx+w*.04)+','+(h*.09)+' '+(bx+w*.12)+','+(h*.1)+' Q'+(bx+w*.2)+','+(h*.1)+' '+(bx+w*.2)+','+(h*.16)+' Q'+(bx+w*.18)+','+(h*.11)+' '+(bx+w*.06)+','+(h*.11)+' Q'+(bx-w*.01)+','+(h*.12)+' '+(bx-w*.01)+','+(h*.16)+'Z" fill="#4a2e0a" stroke="#3a2008" stroke-width=".6"/>'
+    // gorro/bonete de paje con ala
+    +'<path d="M'+(bx-w*.03)+','+(h*.15)+' Q'+(bx+w*.04)+','+(h*.08)+' '+(bx+w*.14)+','+(h*.09)+' Q'+(bx+w*.22)+','+(h*.09)+' '+(bx+w*.22)+','+(h*.15)+' L'+(bx+w*.2)+','+(h*.17)+' Q'+(bx+w*.14)+','+(h*.12)+' '+(bx+w*.04)+','+(h*.12)+' Q'+(bx-w*.01)+','+(h*.13)+' '+(bx-w*.02)+','+(h*.17)+'Z" fill="'+v1+'" stroke="'+col+'" stroke-width=".7"/>'
+    // pluma del gorro
+    +'<path d="M'+(bx+w*.19)+','+(h*.1)+' Q'+(bx+w*.28)+','+(h*.04)+' '+(bx+w*.22)+','+(h*.14)+'" fill="none" stroke="#e8e0c0" stroke-width="1.2" stroke-linecap="round"/>'
+    +'<path d="M'+(bx+w*.2)+','+(h*.09)+' Q'+(bx+w*.26)+','+(h*.07)+' '+(bx+w*.22)+','+(h*.12)+'" fill="none" stroke="#f0e8d0" stroke-width=".7" stroke-linecap="round"/>'
+    ;
 }
 
 function figCaballo(palo,w,h){
   var col=palo==='espadas'||palo==='bastos'?N:R;
-  var vest=palo==='espadas'?'#1a2870':palo==='bastos'?'#1a5c1a':palo==='copas'?'#9b0010':'#8b6100';
-  var cx=w*.45, cy=h*.42;
-  // Caballo: jinete montado con perspectiva lateral
+  var v1=palo==='espadas'?'#1e3080':palo==='bastos'?'#1a5520':palo==='copas'?'#8b0010':'#7a5500';
+  var v2=palo==='espadas'?'#c8a020':palo==='bastos'?'#c8a020':palo==='copas'?'#c8a020':'#8b0010';
+  var sk='#f2c98a', sk2='#e0b070';
+  var hc='#8b7050', hd='#5a3e20'; // horse colors
+  // Horse center reference
+  var hx=w*.44, hy=h*.62;
   return ''
-    +'<rect x="'+(w*.08)+'" y="'+(h*.07)+'" width="'+(w*.84)+'" height="'+(h*.85)+'" fill="'+vest+'18" rx="3" stroke="'+vest+'55" stroke-width=".7"/>'
-    // cuerpo del caballo (perspectiva 3/4)
-    +'<ellipse cx="'+cx+'" cy="'+(h*.65)+'" rx="'+(w*.32)+'" ry="'+(h*.18)+'" fill="#8b7355" stroke="#5a4828" stroke-width="1"/>'
-    // cabeza del caballo
-    +'<path d="M'+(cx+w*.24)+','+(h*.5)+' Q'+(cx+w*.38)+','+(h*.44)+' '+(cx+w*.42)+','+(h*.38)+' Q'+(cx+w*.42)+','+(h*.3)+' '+(cx+w*.3)+','+(h*.32)+' Q'+(cx+w*.22)+','+(h*.36)+' '+(cx+w*.18)+','+(h*.46)+'Z" fill="#8b7355" stroke="#5a4828" stroke-width=".9"/>'
+    +'<rect x="'+(w*.05)+'" y="'+(h*.05)+'" width="'+(w*.9)+'" height="'+(h*.9)+'" rx="4" fill="'+v1+'12" stroke="'+v1+'44" stroke-width=".8"/>'
+    +'<line x1="'+(w*.08)+'" y1="'+(h*.92)+'" x2="'+(w*.92)+'" y2="'+(h*.92)+'" stroke="'+col+'" stroke-width=".7" opacity=".3"/>'
+
+    // ══ CABALLO — cuerpo principal (vista lateral izquierda) ══
+    // cuerpo (elipse con perspectiva)
+    +'<ellipse cx="'+hx+'" cy="'+hy+'" rx="'+(w*.3)+'" ry="'+(h*.15)+'" fill="'+hc+'" stroke="'+hd+'" stroke-width="1"/>'
+    // grupa / anca (parte trasera más alta)
+    +'<path d="M'+(hx-w*.28)+','+(hy-h*.04)+' Q'+(hx-w*.32)+','+(hy-h*.1)+' '+(hx-w*.24)+','+(hy-h*.14)+' Q'+(hx-w*.16)+','+(hy-h*.17)+' '+(hx-w*.1)+','+(hy-h*.13)+' L'+(hx-w*.1)+','+(hy)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".8"/>'
+    // pecho / espalda delantera (alzada)
+    +'<path d="M'+(hx+w*.18)+','+(hy-h*.04)+' Q'+(hx+w*.24)+','+(hy-h*.12)+' '+(hx+w*.22)+','+(hy-h*.2)+' Q'+(hx+w*.18)+','+(hy-h*.26)+' '+(hx+w*.12)+','+(hy-h*.22)+' L'+(hx+w*.1)+','+(hy)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".8"/>'
+
+    // CUELLO del caballo
+    +'<path d="M'+(hx+w*.2)+','+(hy-h*.18)+' Q'+(hx+w*.26)+','+(hy-h*.3)+' '+(hx+w*.24)+','+(hy-h*.38)+' Q'+(hx+w*.22)+','+(hy-h*.44)+' '+(hx+w*.16)+','+(hy-h*.42)+' Q'+(hx+w*.1)+','+(hy-h*.4)+' '+(hx+w*.1)+','+(hy-h*.32)+' Q'+(hx+w*.12)+','+(hy-h*.24)+' '+(hx+w*.14)+','+(hy-h*.18)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".9"/>'
+
+    // CABEZA del caballo (perfil)
+    +'<path d="M'+(hx+w*.16)+','+(hy-h*.42)+' Q'+(hx+w*.22)+','+(hy-h*.46)+' '+(hx+w*.3)+','+(hy-h*.44)+' Q'+(hx+w*.38)+','+(hy-h*.42)+' '+(hx+w*.38)+','+(hy-h*.36)+' Q'+(hx+w*.38)+','+(hy-h*.3)+' '+(hx+w*.3)+','+(hy-h*.28)+' Q'+(hx+w*.22)+','+(hy-h*.28)+' '+(hx+w*.18)+','+(hy-h*.32)+' Q'+(hx+w*.14)+','+(hy-h*.36)+' '+(hx+w*.16)+','+(hy-h*.42)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".9"/>'
+    // hocico / morro
+    +'<path d="M'+(hx+w*.28)+','+(hy-h*.3)+' Q'+(hx+w*.4)+','+(hy-h*.28)+' '+(hx+w*.42)+','+(hy-h*.34)+' Q'+(hx+w*.4)+','+(hy-h*.38)+' '+(hx+w*.3)+','+(hy-h*.38)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".8"/>'
+    // fosa nasal
+    +'<ellipse cx="'+(hx+w*.39)+'" cy="'+(hy-h*.33)+'" rx="'+(w*.025)+'" ry="'+(h*.015)+'" fill="'+hd+'" opacity=".7"/>'
     // ojo del caballo
-    +'<circle cx="'+(cx+w*.34)+'" cy="'+(h*.35)+'" r="'+(w*.025)+'" fill="'+N+'"/>'
-    // crines
-    +'<path d="M'+(cx+w*.26)+','+(h*.32)+' Q'+(cx+w*.3)+','+(h*.25)+' '+(cx+w*.38)+','+(h*.28)+'" fill="none" stroke="#4a3010" stroke-width="'+(w*.04)+'" stroke-linecap="round"/>'
-    // patas
-    +'<line x1="'+(cx-w*.18)+'" y1="'+(h*.78)+'" x2="'+(cx-w*.2)+'" y2="'+(h*.92)+'" stroke="#5a4828" stroke-width="'+(w*.06)+'" stroke-linecap="round"/>'
-    +'<line x1="'+(cx-w*.06)+'" y1="'+(h*.8)+'" x2="'+(cx-w*.06)+'" y2="'+(h*.92)+'" stroke="#5a4828" stroke-width="'+(w*.06)+'" stroke-linecap="round"/>'
-    +'<line x1="'+(cx+w*.1)+'" y1="'+(h*.8)+'" x2="'+(cx+w*.12)+'" y2="'+(h*.92)+'" stroke="#5a4828" stroke-width="'+(w*.06)+'" stroke-linecap="round"/>'
-    +'<line x1="'+(cx+w*.24)+'" y1="'+(h*.76)+'" x2="'+(cx+w*.3)+'" y2="'+(h*.88)+'" stroke="#5a4828" stroke-width="'+(w*.06)+'" stroke-linecap="round"/>'
-    // cola
-    +'<path d="M'+(cx-w*.3)+','+(h*.6)+' Q'+(cx-w*.42)+','+(h*.68)+' '+(cx-w*.36)+','+(h*.8)+'" fill="none" stroke="#4a3010" stroke-width="'+(w*.04)+'" stroke-linecap="round"/>'
-    // jinete: cuerpo
-    +'<path d="M'+(cx-w*.06)+','+(h*.44)+' Q'+(cx-w*.1)+','+(h*.55)+' '+(cx-w*.04)+','+(h*.6)+' L'+(cx+w*.1)+','+(h*.58)+' Q'+(cx+w*.12)+','+(h*.5)+' '+(cx+w*.08)+','+(h*.42)+'Z" fill="'+vest+'" stroke="'+col+'" stroke-width=".7"/>'
-    // jinete: cabeza
-    +'<ellipse cx="'+(cx+w*.02)+'" cy="'+(h*.38)+'" rx="'+(w*.09)+'" ry="'+(h*.07)+'" fill="#f5d5a0" stroke="'+col+'" stroke-width=".6"/>'
-    // yelmo / sombrero
-    +'<ellipse cx="'+(cx+w*.02)+'" cy="'+(h*.33)+'" rx="'+(w*.1)+'" ry="'+(h*.04)+'" fill="'+col+'"/>'
-    +'<rect x="'+(cx-w*.08)+'" y="'+(h*.3)+'" width="'+(w*.2)+'" height="'+(h*.03)+'" fill="'+col+'" rx="1"/>'
-    // lanza / atributo
-    +'<line x1="'+(cx+w*.12)+'" y1="'+(h*.42)+'" x2="'+(cx+w*.38)+'" y2="'+(h*.18)+'" stroke="'+N+'" stroke-width="'+(w*.03)+'" stroke-linecap="round"/>'
-    +atrib(palo, cx+w*.38, h*.16, w*.09);
+    +'<ellipse cx="'+(hx+w*.24)+'" cy="'+(hy-h*.39)+'" rx="'+(w*.03)+'" ry="'+(h*.022)+'" fill="#1a1000" stroke="'+hd+'" stroke-width=".5"/>'
+    +'<circle cx="'+(hx+w*.25)+'" cy="'+(hy-h*.395)+'" r="'+(w*.008)+'" fill="#fff" opacity=".6"/>'
+    // oreja
+    +'<polygon points="'+(hx+w*.18)+','+(hy-h*.44)+' '+(hx+w*.21)+','+(hy-h*.52)+' '+(hx+w*.25)+','+(hy-h*.44)+'" fill="'+hc+'" stroke="'+hd+'" stroke-width=".8"/>'
+    +'<polygon points="'+(hx+w*.19)+','+(hy-h*.44)+' '+(hx+w*.21)+','+(hy-h*.49)+' '+(hx+w*.24)+','+(hy-h*.44)+'" fill="#c8a070" stroke="none"/>'
+
+    // CRINES (varias líneas onduladas sobre el cuello)
+    +'<path d="M'+(hx+w*.2)+','+(hy-h*.43)+' Q'+(hx+w*.16)+','+(hy-h*.38)+' '+(hx+w*.14)+','+(hy-h*.3)+' Q'+(hx+w*.12)+','+(hy-h*.22)+' '+(hx+w*.14)+','+(hy-h*.18)+'" fill="none" stroke="'+hd+'" stroke-width="2.2" stroke-linecap="round"/>'
+    +'<path d="M'+(hx+w*.22)+','+(hy-h*.44)+' Q'+(hx+w*.17)+','+(hy-h*.38)+' '+(hx+w*.15)+','+(hy-h*.28)+' Q'+(hx+w*.14)+','+(hy-h*.2)+' '+(hx+w*.16)+','+(hy-h*.16)+'" fill="none" stroke="#3a2808" stroke-width="1.4" stroke-linecap="round"/>'
+    +'<path d="M'+(hx+w*.24)+','+(hy-h*.44)+' Q'+(hx+w*.2)+','+(hy-h*.38)+' '+(hx+w*.18)+','+(hy-h*.28)+'" fill="none" stroke="#6a4820" stroke-width="1" stroke-linecap="round"/>'
+
+    // COLA (parte trasera, rizada)
+    +'<path d="M'+(hx-w*.29)+','+(hy-h*.08)+' Q'+(hx-w*.42)+','+(hy-h*.04)+' '+(hx-w*.44)+','+(hy+h*.06)+' Q'+(hx-w*.44)+','+(hy+h*.14)+' '+(hx-w*.38)+','+(hy+h*.16)+'" fill="none" stroke="'+hd+'" stroke-width="3" stroke-linecap="round"/>'
+    +'<path d="M'+(hx-w*.38)+','+(hy+h*.16)+' Q'+(hx-w*.32)+','+(hy+h*.2)+' '+(hx-w*.34)+','+(hy+h*.12)+'" fill="none" stroke="#3a2808" stroke-width="2" stroke-linecap="round"/>'
+    +'<path d="M'+(hx-w*.28)+','+(hy-h*.06)+' Q'+(hx-w*.4)+','+(hy)+' '+(hx-w*.42)+','+(hy+h*.1)+'" fill="none" stroke="#6a4820" stroke-width="1.5" stroke-linecap="round"/>'
+
+    // PATAS — 4 patas con rodilla y casco
+    // pata trasera izquierda (atrás en perspectiva)
+    +'<path d="M'+(hx-w*.2)+','+(hy+h*.12)+' Q'+(hx-w*.22)+','+(hy+h*.2)+' '+(hx-w*.21)+','+(hy+h*.3)+' L'+(hx-w*.14)+','+(hy+h*.3)+' Q'+(hx-w*.15)+','+(hy+h*.2)+' '+(hx-w*.14)+','+(hy+h*.12)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".7"/>'
+    +'<ellipse cx="'+(hx-w*.175)+'" cy="'+(hy+h*.3)+'" rx="'+(w*.042)+'" ry="'+(h*.02)+'" fill="'+hd+'"/>'
+    // pata trasera derecha
+    +'<path d="M'+(hx-w*.1)+','+(hy+h*.12)+' Q'+(hx-w*.12)+','+(hy+h*.22)+' '+(hx-w*.1)+','+(hy+h*.32)+' L'+(hx-w*.03)+','+(hy+h*.32)+' Q'+(hx-w*.04)+','+(hy+h*.22)+' '+(hx-w*.04)+','+(hy+h*.12)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".7"/>'
+    +'<ellipse cx="'+(hx-w*.065)+'" cy="'+(hy+h*.32)+'" rx="'+(w*.042)+'" ry="'+(h*.02)+'" fill="'+hd+'"/>'
+    // pata delantera izquierda (levantada ligeramente)
+    +'<path d="M'+(hx+w*.1)+','+(hy+h*.1)+' Q'+(hx+w*.07)+','+(hy+h*.2)+' '+(hx+w*.06)+','+(hy+h*.32)+' L'+(hx+w*.13)+','+(hy+h*.32)+' Q'+(hx+w*.15)+','+(hy+h*.2)+' '+(hx+w*.16)+','+(hy+h*.1)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".7"/>'
+    +'<ellipse cx="'+(hx+w*.095)+'" cy="'+(hy+h*.32)+'" rx="'+(w*.042)+'" ry="'+(h*.02)+'" fill="'+hd+'"/>'
+    // pata delantera derecha (levantada — caballo en movimiento)
+    +'<path d="M'+(hx+w*.2)+','+(hy+h*.06)+' Q'+(hx+w*.24)+','+(hy+h*.14)+' '+(hx+w*.26)+','+(hy+h*.24)+' L'+(hx+w*.33)+','+(hy+h*.24)+' Q'+(hx+w*.32)+','+(hy+h*.14)+' '+(hx+w*.28)+','+(hy+h*.06)+'Z" fill="'+hc+'" stroke="'+hd+'" stroke-width=".7"/>'
+    +'<ellipse cx="'+(hx+w*.295)+'" cy="'+(hy+h*.25)+'" rx="'+(w*.042)+'" ry="'+(h*.02)+'" fill="'+hd+'"/>'
+
+    // ══ JINETE ══
+    // silla de montar
+    +'<path d="M'+(hx+w*.04)+','+(hy-h*.16)+' Q'+(hx+w*.02)+','+(hy-h*.12)+' '+(hx+w*.06)+','+(hy-h*.08)+' L'+(hx+w*.2)+','+(hy-h*.08)+' Q'+(hx+w*.22)+','+(hy-h*.12)+' '+(hx+w*.18)+','+(hy-h*.16)+'Z" fill="#3a2008" stroke="#2a1400" stroke-width=".8"/>'
+    // estribo (cuerda)
+    +'<line x1="'+(hx+w*.08)+'" y1="'+(hy-h*.08)+'" x2="'+(hx+w*.05)+'" y2="'+(hy+h*.08)+'" stroke="#5a3a10" stroke-width="1"/>'
+    +'<rect x="'+(hx+w*.02)+'" y="'+(hy+h*.07)+'" width="'+(w*.07)+'" height="'+(h*.02)+'" rx="1" fill="#3a2008"/>'
+
+    // piernas del jinete
+    +'<path d="M'+(hx+w*.05)+','+(hy-h*.08)+' Q'+(hx+w*.02)+','+(hy)+' '+(hx+w*.04)+','+(hy+h*.08)+' L'+(hx+w*.11)+','+(hy+h*.06)+' Q'+(hx+w*.1)+','+(hy)+' '+(hx+w*.12)+','+(hy-h*.08)+'Z" fill="'+v1+'" stroke="'+col+'" stroke-width=".7"/>'
+    +'<path d="M'+(hx+w*.14)+','+(hy-h*.08)+' Q'+(hx+w*.16)+','+(hy)+' '+(hx+w*.18)+','+(hy+h*.06)+' L'+(hx+w*.24)+','+(hy+h*.04)+' Q'+(hx+w*.22)+','+(hy)+' '+(hx+w*.2)+','+(hy-h*.08)+'Z" fill="'+v1+'" stroke="'+col+'" stroke-width=".7"/>'
+    // bota del jinete visible
+    +'<path d="M'+(hx+w*.04)+','+(hy+h*.06)+' Q'+(hx+w*.02)+','+(hy+h*.1)+' '+(hx+w*.04)+','+(hy+h*.12)+' L'+(hx+w*.12)+','+(hy+h*.12)+' Q'+(hx+w*.12)+','+(hy+h*.1)+' '+(hx+w*.11)+','+(hy+h*.06)+'Z" fill="#2a1a0a" stroke="#111" stroke-width=".7"/>'
+
+    // torso / coraza del jinete
+    +'<path d="M'+(hx+w*.06)+','+(hy-h*.3)+' Q'+(hx)+','+(hy-h*.22)+' '+(hx+w*.04)+','+(hy-h*.14)+' L'+(hx+w*.22)+','+(hy-h*.14)+' Q'+(hx+w*.24)+','+(hy-h*.22)+' '+(hx+w*.2)+','+(hy-h*.3)+'Z" fill="'+v1+'" stroke="'+col+'" stroke-width=".9"/>'
+    // ornamento central del pecho
+    +'<rect x="'+(hx+w*.1)+'" y="'+(hy-h*.28)+'" width="'+(w*.06)+'" height="'+(h*.13)+'" fill="'+v2+'" opacity=".7"/>'
+    // hombrera izquierda
+    +'<path d="M'+(hx+w*.04)+','+(hy-h*.28)+' Q'+(hx-w*.02)+','+(hy-h*.26)+' '+(hx-w*.02)+','+(hy-h*.2)+' Q'+(hx+w*.02)+','+(hy-h*.16)+' '+(hx+w*.07)+','+(hy-h*.18)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".7"/>'
+    // hombrera derecha
+    +'<path d="M'+(hx+w*.22)+','+(hy-h*.28)+' Q'+(hx+w*.28)+','+(hy-h*.26)+' '+(hx+w*.28)+','+(hy-h*.2)+' Q'+(hx+w*.24)+','+(hy-h*.16)+' '+(hx+w*.19)+','+(hy-h*.18)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".7"/>'
+
+    // BRAZO derecho extendido con atributo
+    +'<path d="M'+(hx+w*.22)+','+(hy-h*.26)+' Q'+(hx+w*.32)+','+(hy-h*.28)+' '+(hx+w*.38)+','+(hy-h*.26)+' L'+(hx+w*.36)+','+(hy-h*.2)+' Q'+(hx+w*.3)+','+(hy-h*.22)+' '+(hx+w*.2)+','+(hy-h*.2)+'Z" fill="'+sk2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // mano derecha
+    +'<ellipse cx="'+(hx+w*.39)+'" cy="'+(hy-h*.23)+'" rx="'+(w*.045)+'" ry="'+(h*.03)+'" fill="'+sk+'" stroke="'+col+'" stroke-width=".5"/>'
+    // atributo del palo (alzado)
+    +atrib(palo, hx+w*.44, hy-h*.38, w*.1)
+
+    // BRAZO izquierdo (riendas)
+    +'<path d="M'+(hx+w*.06)+','+(hy-h*.26)+' Q'+(hx-w*.02)+','+(hy-h*.24)+' '+(hx-w*.04)+','+(hy-h*.18)+' L'+(hx+w*.02)+','+(hy-h*.14)+' Q'+(hx+w*.04)+','+(hy-h*.2)+' '+(hx+w*.08)+','+(hy-h*.2)+'Z" fill="'+sk2+'" stroke="'+col+'" stroke-width=".6"/>'
+    // mano izquierda con riendas
+    +'<ellipse cx="'+(hx-w*.05)+'" cy="'+(hy-h*.16)+'" rx="'+(w*.04)+'" ry="'+(h*.025)+'" fill="'+sk+'" stroke="'+col+'" stroke-width=".5"/>'
+    // riendas (líneas desde la mano hasta la cabeza del caballo)
+    +'<path d="M'+(hx-w*.04)+','+(hy-h*.16)+' Q'+(hx+w*.1)+','+(hy-h*.22)+' '+(hx+w*.22)+','+(hy-h*.32)+'" fill="none" stroke="#3a2008" stroke-width=".8"/>'
+    +'<path d="M'+(hx-w*.04)+','+(hy-h*.14)+' Q'+(hx+w*.1)+','+(hy-h*.2)+' '+(hx+w*.22)+','+(hy-h*.3)+'" fill="none" stroke="#3a2008" stroke-width=".8"/>'
+
+    // CABEZA del jinete
+    +'<ellipse cx="'+(hx+w*.13)+'" cy="'+(hy-h*.36)+'" rx="'+(w*.1)+'" ry="'+(h*.075)+'" fill="'+sk+'" stroke="'+sk2+'" stroke-width=".8"/>'
+    // ojo
+    +'<ellipse cx="'+(hx+w*.18)+'" cy="'+(hy-h*.37)+'" rx="'+(w*.022)+'" ry="'+(h*.015)+'" fill="#2a1a00"/>'
+    +'<circle cx="'+(hx+w*.19)+'" cy="'+(hy-h*.375)+'" r="'+(w*.006)+'" fill="#fff" opacity=".6"/>'
+    // nariz y boca
+    +'<path d="M'+(hx+w*.2)+'" y="'+(hy-h*.35)+' Q'+(hx+w*.22)+','+(hy-h*.33)+' '+(hx+w*.2)+','+(hy-h*.31)+'" fill="none" stroke="'+sk2+'" stroke-width=".7"/>'
+    // CASCO/YELMO del jinete (con visera y penacho)
+    +'<path d="M'+(hx+w*.03)+','+(hy-h*.38)+' Q'+(hx+w*.05)+','+(hy-h*.46)+' '+(hx+w*.13)+','+(hy-h*.47)+' Q'+(hx+w*.22)+','+(hy-h*.47)+' '+(hx+w*.23)+','+(hy-h*.38)+'Z" fill="'+col+'" stroke="#000" stroke-width=".8"/>'
+    // visera del yelmo
+    +'<path d="M'+(hx+w*.03)+','+(hy-h*.38)+' Q'+(hx+w*.04)+','+(hy-h*.35)+' '+(hx+w*.12)+','+(hy-h*.34)+' Q'+(hx+w*.2)+','+(hy-h*.34)+' '+(hx+w*.22)+','+(hy-h*.37)+'Z" fill="'+col+'" stroke="#000" stroke-width=".7"/>'
+    // ranuras de la visera
+    +'<line x1="'+(hx+w*.08)+'" y1="'+(hy-h*.38)+'" x2="'+(hx+w*.08)+'" y2="'+(hy-h*.34)+'" stroke="#000" stroke-width=".5" opacity=".6"/>'
+    +'<line x1="'+(hx+w*.12)+'" y1="'+(hy-h*.38)+'" x2="'+(hx+w*.12)+'" y2="'+(hy-h*.34)+'" stroke="#000" stroke-width=".5" opacity=".6"/>'
+    +'<line x1="'+(hx+w*.16)+'" y1="'+(hy-h*.38)+'" x2="'+(hx+w*.16)+'" y2="'+(hy-h*.34)+'" stroke="#000" stroke-width=".5" opacity=".6"/>'
+    // penacho del yelmo
+    +'<path d="M'+(hx+w*.1)+','+(hy-h*.47)+' Q'+(hx+w*.08)+','+(hy-h*.56)+' '+(hx+w*.06)+','+(hy-h*.58)+' Q'+(hx+w*.08)+','+(hy-h*.55)+' '+(hx+w*.1)+','+(hy-h*.52)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".5"/>'
+    +'<path d="M'+(hx+w*.12)+','+(hy-h*.47)+' Q'+(hx+w*.11)+','+(hy-h*.57)+' '+(hx+w*.1)+','+(hy-h*.6)+' Q'+(hx+w*.12)+','+(hy-h*.56)+' '+(hx+w*.13)+','+(hy-h*.52)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".5"/>'
+    +'<path d="M'+(hx+w*.14)+','+(hy-h*.47)+' Q'+(hx+w*.15)+','+(hy-h*.57)+' '+(hx+w*.17)+','+(hy-h*.58)+' Q'+(hx+w*.16)+','+(hy-h*.55)+' '+(hx+w*.14)+','+(hy-h*.52)+'Z" fill="'+v2+'" stroke="'+col+'" stroke-width=".5"/>'
+    ;
 }
 
 function figRey(palo,w,h){
@@ -514,18 +1016,180 @@ function dRev(w,h){
 // ═══════════════════════════════════════════════════════════
 var PALOS=['espadas','bastos','copas','oros'];
 var VALS=[1,2,3,4,5,6,7,10,11,12];
-var JER={'1-espadas':14,'1-bastos':13,'7-espadas':12,'7-oros':11,'3-espadas':10,'3-bastos':10,'3-copas':10,'3-oros':10,'2-espadas':9,'2-bastos':9,'2-copas':9,'2-oros':9,'1-copas':8,'1-oros':8,'12-espadas':7,'12-bastos':7,'12-copas':7,'12-oros':7,'11-espadas':6,'11-bastos':6,'11-copas':6,'11-oros':6,'10-espadas':5,'10-bastos':5,'10-copas':5,'10-oros':5,'7-copas':4,'7-bastos':4,'6-espadas':3,'6-bastos':3,'6-copas':3,'6-oros':3,'5-espadas':2,'5-bastos':2,'5-copas':2,'5-oros':2,'4-espadas':1,'4-bastos':1,'4-copas':1,'4-oros':1};
 var CT=['truco','retruco','vale4'];
 var CE=['envido','envido envido','real envido','falta envido'];
 var CF=['flor','contraflor','contraflor al resto'];
 
-function jt(c){return JER[c.valor+'-'+c.palo]||0;}
+// ── MUESTRA — jerarquía dinámica ──────────────────────────
+// Las piezas son 2,4,5,11,10 del palo de la muestra (vals 30,29,28,27,27)
+// Si la muestra es una pieza, el 12 del mismo palo ocupa su lugar.
+// Las matas fijas: 1-espadas (rank 14), 1-bastos (13), 7-espadas (12), 7-oros (11)
+// Luego piezas: 30/29/28/27/27 → ranks 20,19,18,17,16
+// Luego cartas comunes como antes pero sin las que ya son piezas
+
+var MUESTRA_ACTUAL = null; // carta muestra de la mano actual
+
+function calcJerarquia(muestra){
+  // Piezas del palo de la muestra: 2(30pts),4(29),5(28),11(27),10(27)
+  var palo = muestra.palo;
+  var piezasBase = [2,4,5,11,10];
+  // Regla del 12: si la muestra es una pieza, el 12 ocupa su lugar
+  var esPieza = piezasBase.indexOf(muestra.valor) !== -1;
+  var piezas = piezasBase.slice();
+  if(esPieza){
+    // El 12 reemplaza a la muestra en las piezas
+    var idx = piezas.indexOf(muestra.valor);
+    piezas[idx] = 12;
+  }
+
+  // Construir jerarquía dinámica
+  // Ranks altos → más fuerte:
+  // 20: 1ª pieza (2 o su reemplazo) del palo muestra
+  // 19: 2ª pieza (4 o reemplazo)
+  // 18: 3ª pieza (5 o reemplazo)
+  // 17: 4ª pieza (11 o reemplazo)
+  // 16: 5ª pieza (10 o reemplazo)
+  // Luego matas: 1-esp=15, 1-bas=14, 7-esp=13, 7-oro=12
+  // Luego comunes igual que antes (ranks 1-11) pero excluir los que ya son piezas
+  var jer = {};
+
+  // Piezas (solo del palo de la muestra)
+  var ranks = [20,19,18,17,16];
+  piezas.forEach(function(v,i){
+    jer[v+'-'+palo] = ranks[i];
+  });
+
+  // Matas fijas (siempre, salvo si son del palo muestra y ya asignadas)
+  function setIfEmpty(key, rank){ if(!jer[key]) jer[key]=rank; }
+  setIfEmpty('1-espadas',  15);
+  setIfEmpty('1-bastos',   14);
+  setIfEmpty('7-espadas',  13);
+  setIfEmpty('7-oros',     11);
+
+  // Cartas comunes (usando la jerarquía clásica como base, ajustada)
+  var comunes = [
+    ['3',10],['2',9],['1','copas',8],['1','oros',8],
+    ['12',7],['11',6],['10',5],['7','copas',4],['7','bastos',4],
+    ['6',3],['5',2],['4',1]
+  ];
+  PALOS.forEach(function(p){
+    VALS.forEach(function(v){
+      var key = v+'-'+p;
+      if(jer[key]) return; // ya asignado (pieza o mata)
+      // rank base según clásico
+      var r = 0;
+      if(v===3) r=10; else if(v===2) r=9;
+      else if(v===1&&(p==='copas'||p==='oros')) r=8;
+      else if(v===12) r=7; else if(v===11) r=6; else if(v===10) r=5;
+      else if(v===7&&(p==='copas'||p==='bastos')) r=4;
+      else if(v===6) r=3; else if(v===5) r=2; else if(v===4) r=1;
+      if(r>0) jer[key]=r;
+    });
+  });
+  return jer;
+}
+
+var JER_DIN = {}; // se recalcula con cada muestra
+function jt(c){ return JER_DIN[c.valor+'-'+c.palo]||0; }
+
+// Valor de carta para envido/flor CON muestra
+// Piezas valen su puntuación (30/29/28/27/27); cartas comunes su número (1-7); negras=0
+function valPieza(c, muestra){
+  if(!muestra) return (c.valor<=7?c.valor:0);
+  var palo=muestra.palo;
+  if(c.palo!==palo) return (c.valor<=7?c.valor:0);
+  var piezasBase=[2,4,5,11,10];
+  var esPiezaMuestra = piezasBase.indexOf(muestra.valor)!==-1;
+  var piezas=piezasBase.slice();
+  if(esPiezaMuestra){ piezas[piezasBase.indexOf(muestra.valor)]=12; }
+  var pts=[30,29,28,27,27];
+  var idx=piezas.indexOf(c.valor);
+  if(idx!==-1) return pts[idx];
+  return (c.valor<=7?c.valor:0);
+}
+
 function ve(v){return v>=10?0:v;}
+
 function crearMazo(){var m=[];PALOS.forEach(function(p){VALS.forEach(function(v){m.push({valor:v,palo:p});});});return m;}
 function mezclar(m){var a=m.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function tieneFlor(h){var c={};h.forEach(function(x){c[x.palo]=(c[x.palo]||0)+1;});return Object.keys(c).some(function(k){return c[k]===3;});}
-function calcEnv(h){var pp={};h.forEach(function(c){if(!pp[c.palo])pp[c.palo]=[];pp[c.palo].push(c);});var b=0;Object.keys(pp).forEach(function(p){var cs=pp[p].slice().sort(function(a,b){return ve(b.valor)-ve(a.valor);});var pts=cs.length>=2?20+ve(cs[0].valor)+ve(cs[1].valor):ve(cs[0].valor);if(pts>b)b=pts;});return b;}
-function calcFlor(h){var pp={};h.forEach(function(c){if(!pp[c.palo])pp[c.palo]=[];pp[c.palo].push(c);});var r=0;Object.keys(pp).forEach(function(p){if(pp[p].length===3)r=20+pp[p].reduce(function(s,c){return s+ve(c.valor);},0);});return r;}
+
+// Envido con muestra: si hay pieza, usa su valor; si 2 del mismo palo → 20+suma; sino max carta
+function calcEnv(h, muestra){
+  // Agrupar por palo
+  var pp={};
+  h.forEach(function(c){if(!pp[c.palo])pp[c.palo]=[];pp[c.palo].push(c);});
+  var mejor=0;
+  // Caso especial: si hay UNA pieza + otras cartas de distinto palo
+  // Envido con pieza: valor pieza + mejor carta de otro palo (si distinto palo)
+  // Caso 2 cartas mismo palo: 20 + suma
+  Object.keys(pp).forEach(function(p){
+    var cs=pp[p].slice();
+    if(cs.length>=2){
+      // Mismo palo: 20 + los 2 mejores valores (con piezas)
+      cs.sort(function(a,b){return valPieza(b,muestra)-valPieza(a,muestra);});
+      var pts=20+valPieza(cs[0],muestra)+valPieza(cs[1],muestra);
+      if(pts>mejor)mejor=pts;
+    } else {
+      var pts2=valPieza(cs[0],muestra);
+      if(pts2>mejor)mejor=pts2;
+    }
+  });
+  // Si hay exactamente 1 pieza y las otras 2 de distinto palo entre sí
+  // (ya cubierto arriba: la pieza vale su puntuación como carta individual)
+  return mejor;
+}
+
+// Flor con muestra:
+// 3 piezas: mayor + unidad 2da + unidad 3ra
+// 2 piezas + 1 otra: mayor + unidad 2da + valor 3ra
+// 1 pieza + 2 mismo palo: valor pieza + suma otras 2
+// 3 mismo palo (sin pieza): 20 + suma 3
+function calcFlor(h, muestra){
+  var pp={};
+  h.forEach(function(c){if(!pp[c.palo])pp[c.palo]=[];pp[c.palo].push(c);});
+  // 3 del mismo palo (flor clásica sin piezas)
+  var r=0;
+  Object.keys(pp).forEach(function(p){
+    if(pp[p].length===3){
+      var vals=pp[p].map(function(c){return valPieza(c,muestra);});
+      vals.sort(function(a,b){return b-a;});
+      // Si alguna es pieza (val>=27): 3 piezas o combinaciones
+      var hasPieza=vals.some(function(v){return v>=27;});
+      if(hasPieza){
+        var piezaCount=vals.filter(function(v){return v>=27;}).length;
+        if(piezaCount>=2){
+          // Mayor completo + unidad de las otras
+          r=vals[0]+(vals[1]%10)+(piezaCount>=3?vals[2]%10:vals[2]);
+        } else {
+          // 1 pieza + 2 del mismo palo
+          r=vals[0]+vals[1]+vals[2];
+        }
+      } else {
+        // Sin piezas: suma+20
+        r=20+vals[0]+vals[1]+vals[2];
+      }
+    }
+  });
+  // 3 cartas de distintos palos con piezas (collera etc) — no es flor clásica
+  // La flor solo se forma con 3 del mismo palo (regla estándar de 2 jugadores)
+  return r;
+}
+
+// Texto descriptivo de las piezas para mostrar en UI
+function textoPiezas(muestra){
+  var palo=muestra.palo;
+  var piezasBase=[2,4,5,11,10];
+  var esPieza=piezasBase.indexOf(muestra.valor)!==-1;
+  var piezas=piezasBase.slice();
+  if(esPieza){ piezas[piezasBase.indexOf(muestra.valor)]=12; }
+  var etq={2:'2',4:'4',5:'5',10:'S',11:'C',12:'R'};
+  var nombPalo={espadas:'♠',bastos:'♣',copas:'♥',oros:'♦'};
+  var s=nombPalo[palo]+': ';
+  s+=piezas.map(function(v){return etq[v]||v;}).join(' › ');
+  if(esPieza) s+='  (R reemplaza a la muestra)';
+  return s;
+}
 
 // ═══════════════════════════════════════════════════════════
 //  MOTOR DEL JUEGO
@@ -537,14 +1201,26 @@ var G={
   nMano:function(){
     var mz=mezclar(crearMazo());
     this.hJ=mz.slice(0,3);this.hM=mz.slice(3,6);
+    // La muestra: la carta siguiente en el mazo (la 7ª carta)
+    this.muestra=mz[6];
+    MUESTRA_ACTUAL=this.muestra;
+    JER_DIN=calcJerarquia(this.muestra);
     this.mano=this.mano===null?0:1-this.mano;
     this.turno=this.mano;this.ronda=0;this.mesa=[[],[]];this.res=[];
     this.tEst=null;this.eEst=null;this.fEst=null;
     this.eJug=false;this.fJug=false;this.tJug=false;
-    this.esp=null;this.ptJ=0;this.ptM=0;this.log=[];this.fase='turno';
+    this.esp=null;this.ptJ=0;this.ptM=0;this.log=[];this.fase='repartiendo';
     this.jF=tieneFlor(this.hJ);this.mF=tieneFlor(this.hM);
+    var nomMuestra={1:'As',10:'Sota',11:'Caballo',12:'Rey'};
+    var vm=nomMuestra[this.muestra.valor]||this.muestra.valor;
+    this.log.push('Muestra: '+vm+' de '+this.muestra.palo);
     this.emit();
-    if(this.mano===1){var s=this;setTimeout(function(){s.iaT();},700);}
+    var s=this;
+    mostrarReparto(this.hJ, this.hM, this.mano, this.muestra, function(){
+      s.fase='turno';
+      s.emit();
+      if(s.mano===1){setTimeout(function(){s.iaT();},600);}
+    });
   },
   jugarCarta:function(i){
     if(this.turno!==0||this.fase!=='turno'||this.esp)return this.err('No podés jugar ahora');
@@ -611,7 +1287,7 @@ var G={
   rEnvido:function(r,jug){
     if(CE.indexOf(r)>-1&&CE.indexOf(r)>this.eEst.niv){this.cEnvido(r,jug);return;}
     this.esp=null;this.fase='turno';this.eJug=true;
-    var pJ=calcEnv(this.hJ.concat(this.mesa[0])),pM=calcEnv(this.hM.concat(this.mesa[1]));
+    var pJ=calcEnv(this.hJ.concat(this.mesa[0]),this.muestra),pM=calcEnv(this.hM.concat(this.mesa[1]),this.muestra);
     if(r==='quiero'){
       this.log.push('Envido querido — vos:'+pJ+' máquina:'+pM);
       var gn,pts;
@@ -641,7 +1317,7 @@ var G={
   rFlor:function(r,jug){
     if(r==='contraflor'||r==='contraflor al resto'){this.cFlor(r,jug);return;}
     this.esp=null;this.fase='turno';this.fJug=true;
-    var fJ=calcFlor(this.hJ.concat(this.mesa[0])),fM=calcFlor(this.hM.concat(this.mesa[1]));
+    var fJ=calcFlor(this.hJ.concat(this.mesa[0]),this.muestra),fM=calcFlor(this.hM.concat(this.mesa[1]),this.muestra);
     if(r==='quiero'){
       this.log.push('Flor querida — vos:'+fJ+' máquina:'+fM);
       var gn=fJ>=fM?'jugador':'maquina';
@@ -698,7 +1374,7 @@ var G={
     if(this.turno!==1||this.fase!=='turno'||this.esp)return;
     if(this.mF&&!this.fJug&&this.ronda===0&&!this.mesa[1].length){this.cFlor('flor',1);return;}
     if(!this.eJug&&!this.mF&&this.ronda===0&&!this.mesa[1].length){
-      var em=calcEnv(this.hM);
+      var em=calcEnv(this.hM,this.muestra);
       if(em>=27){this.cEnvido('falta envido',1);return;}
       if(em>=23){this.cEnvido('real envido',1);return;}
       if(em>=20){this.cEnvido('envido',1);return;}
@@ -732,7 +1408,7 @@ var G={
   },
   iaRFlor:function(){
     if(!this.esp||this.esp.tipo!=='flor')return;
-    var r=calcFlor(this.hM)>=32?'contraflor':'no quiero';
+    var r=calcFlor(this.hM,this.muestra)>=32?'contraflor':'no quiero';
     this.log.push('Máquina: '+r);this.rFlor(r,1);
   },
   nom:function(c){var n={1:'As',10:'Sota',11:'Caballo',12:'Rey'};return(n[c.valor]||c.valor)+' de '+c.palo;},
@@ -745,7 +1421,7 @@ var G={
       esp:this.esp,tEst:this.tEst,eEst:this.eEst,fEst:this.fEst,
       eJug:this.eJug,fJug:this.fJug,tJug:this.tJug,jF:this.jF,mF:this.mF,
       log:this.log.slice(-8),envJ:calcEnv(this.hJ.concat(this.mesa[0])),
-      florJ:this.jF?calcFlor(this.hJ.concat(this.mesa[0])):0};
+      florJ:this.jF?calcFlor(this.hJ.concat(this.mesa[0]),this.muestra):0,muestra:this.muestra};
   }
 };
 
@@ -792,6 +1468,7 @@ function rInfo(e){
   var el=document.getElementById('info');el.className='info';
   if(e.fase==='fin'){el.textContent=e.pJ>=e.MAX?'🏆 ¡Ganaste el juego!':'😞 Ganó la máquina';el.classList.add(e.pJ>=e.MAX?'ig':'ip');return;}
   if(e.fase==='fin_mano'){el.textContent='Nueva mano en un momento...';return;}
+  if(e.fase==='repartiendo'){el.textContent='Repartiendo cartas...';el.classList.add('ie');return;}
   if(e.esp&&e.esp.por===1){el.textContent='Máquina cantó ¡'+e.esp.canto.toUpperCase()+'! ¿Qué hacés?';el.classList.add('ir');return;}
   if(e.esp&&e.esp.por===0){el.textContent='Esperando respuesta...';el.classList.add('ie');return;}
   if(e.turno===0){el.textContent=e.mano===0?'🃏 Tu turno (sos mano)':'🃏 Tu turno';el.classList.add('it');}
@@ -800,7 +1477,7 @@ function rInfo(e){
 function rAcc(e){
   var p=document.getElementById('acc');p.innerHTML='';
   if(e.fase==='fin'){btn(p,'🔄 Nuevo Juego','bpri',function(){G.reset();});return;}
-  if(e.fase==='fin_mano')return;
+  if(e.fase==='fin_mano'||e.fase==='repartiendo')return;
   if(e.esp&&e.esp.por===1){
     var t=e.esp.tipo,ca=e.esp.canto;
     btn(p,'✅ Quiero','bv',function(){G.responder('quiero');});
@@ -838,12 +1515,161 @@ function btn(p,t,cls,fn){
   p.appendChild(b);
 }
 
+
+// ═══════════════════════════════════════════════════════════
+//  TUTORIAL INTERACTIVO
+// ═══════════════════════════════════════════════════════════
+var TUT_TOTAL=14, tutPaso=1;
+
+var feedbacks={
+  1:['¡Correcto! Con el As de espadas (la mejor carta) conviene subir la apuesta.','Incorrecto. Con la mejor carta del juego conviene subir la apuesta cantando Retruco.'],
+  2:['¡Correcto! Al decir No quiero al Vale 4, la máquina gana los puntos del canto anterior (Retruco = 3 pts).','Incorrecto. Al decir No quiero al Vale 4, gana los puntos del canto anterior: Retruco = 3 pts.'],
+  3:['¡Exacto! Tenés 7 y 6 del mismo palo (copas): 20+7+6 = 33.','Incorrecto. Tenés 7 y 6 de copas (mismo palo): 20+7+6 = 33 puntos.'],
+  4:['¡Correcto! Falta Envido = lo que le faltaba a la máquina para 30 = 30-27 = 3 pts.','Incorrecto. Falta Envido = lo que le faltaba al perdedor para llegar a 30. Máquina tenía 27, le faltaban 3.'],
+  5:['¡Correcto! Con el As de espadas tenés una mano muy fuerte, conviene cantar Truco para arriesgar más puntos.','Incorrecto. Con el As de espadas (mejor carta) conviene cantar Truco para aprovechar tu ventaja.'],
+  6:['¡Correcto! Tenés las 3 cartas de oros: es Flor obligatoria, y va antes que el envido.','Incorrecto. Tenés las 3 cartas del mismo palo (oros): debés cantar Flor obligatoriamente, antes del envido.'],
+  7:['¡Correcto! Cuando la muestra es el 3 de bastos, las piezas son las cartas de bastos. El 2 de bastos es la primera y más poderosa pieza.','Incorrecto. Con muestra de bastos, las PIEZAS (2,4,5,C,S de bastos) son más fuertes que las matas fijas. El 2 de bastos es la carta más poderosa.'],
+  8:['¡Correcto! Regla del 12: cuando la muestra es una pieza (el 2 de oros), el Rey (12) del mismo palo ocupa su lugar con ese valor (30 pts).','Incorrecto. Se aplica la Regla del 12: si la muestra es una pieza, el Rey (12) del mismo palo la reemplaza como pieza.']
+};
+
+function qResp(btn,num){
+  var opts=document.getElementById('qopts'+num);
+  if(opts.dataset.respondido) return;
+  opts.dataset.respondido='1';
+  var ok=btn.dataset.ok==='1';
+  btn.classList.add(ok?'correcto':'incorrecto');
+  var feed=document.getElementById('feed'+num);
+  feed.textContent=feedbacks[num][ok?0:1];
+  feed.style.color=ok?'#8fe89a':'#f09090';
+  // Disable all options
+  opts.querySelectorAll('.tut-qbtn').forEach(function(b){b.style.pointerEvents='none';});
+}
+
+function tutIr(n){
+  if(n<1||n>TUT_TOTAL) return;
+  // hide current
+  var curr=document.getElementById('tp'+tutPaso);
+  if(curr){curr.classList.remove('activo');}
+  tutPaso=n;
+  var next=document.getElementById('tp'+tutPaso);
+  if(next){next.classList.add('activo');}
+  // scroll to top
+  document.getElementById('tutBody').scrollTop=0;
+  // update progress
+  var pct=Math.round((tutPaso/TUT_TOTAL)*100);
+  document.getElementById('tutBf').style.width=pct+'%';
+  document.getElementById('tutPasoLbl').textContent=tutPaso+' / '+TUT_TOTAL;
+  document.getElementById('tutInd').textContent=tutPaso+' / '+TUT_TOTAL;
+  // buttons
+  document.getElementById('btnTPrev').style.visibility=tutPaso===1?'hidden':'visible';
+  document.getElementById('btnTNext').textContent=tutPaso===TUT_TOTAL?'Finalizar ✓':'Siguiente →';
+}
+
+document.getElementById('btnTNext').onclick=function(){
+  if(tutPaso===TUT_TOTAL){ir('p-ini');}
+  else tutIr(tutPaso+1);
+};
+document.getElementById('btnTPrev').onclick=function(){tutIr(tutPaso-1);};
+document.getElementById('btnTutVolver').onclick=function(){ir('p-ini');};
+document.getElementById('btnTutIni').onclick=function(){
+  tutPaso=1;
+  // reset all quizzes
+  [1,2,3,4,5,6,7,8].forEach(function(n){
+    var opts=document.getElementById('qopts'+n);
+    if(opts){
+      delete opts.dataset.respondido;
+      opts.querySelectorAll('.tut-qbtn').forEach(function(b){b.classList.remove('correcto','incorrecto');b.style.pointerEvents='';});
+    }
+    var f=document.getElementById('feed'+n);if(f)f.textContent='';
+  });
+  // show paso 1
+  document.querySelectorAll('.tut-paso').forEach(function(p){p.classList.remove('activo');});
+  var p1=document.getElementById('tp1');if(p1)p1.classList.add('activo');
+  tutIr(1);
+  ir('p-tut');
+};
+document.getElementById('btnTutJugar').onclick=function(){ir('p-juego');G.init(render);};
+
+
+// ═══════════════════════════════════════════════════════════
+//  ANIMACIÓN DE REPARTO
+// ═══════════════════════════════════════════════════════════
+function mostrarReparto(hJ, hM, mano, muestra, cb){
+  var ov=document.getElementById('deal-overlay');
+  var rowM=document.getElementById('dealRowM');
+  var rowJ=document.getElementById('dealRowJ');
+  var title=document.getElementById('dealTitle');
+  var manoLbl=document.getElementById('dealManoLbl');
+  var muestraImg=document.getElementById('dealMuestraImg');
+  var muestraPiezas=document.getElementById('dealMuestraPiezas');
+  if(!ov){cb();return;}
+
+  // Limpiar
+  rowM.innerHTML='';rowJ.innerHTML='';
+  title.textContent='Repartiendo...';
+  manoLbl.textContent='';
+  if(muestraImg){muestraImg.src=dRev(44,64);muestraImg.style.opacity='0';}
+  if(muestraPiezas)muestraPiezas.textContent='';
+  ov.classList.add('show');
+
+  // Cartas boca abajo
+  var cardsM=[], cardsJ=[];
+  for(var i=0;i<3;i++){
+    var imgM=document.createElement('img');
+    imgM.src=dRev(50,73);imgM.className='deal-card';imgM.style.width='50px';imgM.style.height='73px';
+    rowM.appendChild(imgM);cardsM.push(imgM);
+    var imgJ=document.createElement('img');
+    imgJ.src=dRev(50,73);imgJ.className='deal-card';imgJ.style.width='50px';imgJ.style.height='73px';
+    rowJ.appendChild(imgJ);cardsJ.push(imgJ);
+  }
+
+  // Animar entrada intercalada
+  var delay=0;
+  [cardsM[0],cardsJ[0],cardsM[1],cardsJ[1],cardsM[2],cardsJ[2]].forEach(function(card){
+    setTimeout(function(){card.classList.add('in');},delay);
+    delay+=150;
+  });
+
+  // Revelar muestra
+  setTimeout(function(){
+    if(muestraImg){
+      muestraImg.classList.add('flip');
+      setTimeout(function(){
+        muestraImg.src=dCarta(muestra,44,64);
+        muestraImg.style.opacity='1';
+        if(muestraPiezas)muestraPiezas.textContent='Piezas → '+textoPiezas(muestra);
+      },200);
+    }
+  }, delay+100);
+
+  // Revelar cartas del jugador y mostrar mano
+  setTimeout(function(){
+    title.textContent='¡Tus cartas!';
+    manoLbl.textContent= mano===0 ? '● Sos mano — jugás primero' : '● La máquina es mano — ella juega primero';
+    hJ.forEach(function(carta,i){
+      setTimeout(function(){
+        cardsJ[i].classList.add('flip');
+        setTimeout(function(){ cardsJ[i].src=dCarta(carta,50,73); },200);
+      }, i*180);
+    });
+    setTimeout(function(){
+      ov.classList.remove('show');
+      // Actualizar muestra en el header del juego
+      var hmi=document.getElementById('muestraImg');
+      var hmp=document.getElementById('muestraPiezas');
+      if(hmi) hmi.src=dCarta(muestra,36,52);
+      if(hmp) hmp.textContent=textoPiezas(muestra);
+      cb();
+    }, 1500);
+  }, delay+600);
+}
+
 // ═══════════════════════════════════════════════════════════
 //  NAVEGACIÓN
 // ═══════════════════════════════════════════════════════════
 var desdeJuego=false;
 function ir(id){
-  ['p-ini','p-juego','p-reg'].forEach(function(x){var el=document.getElementById(x);if(el)el.style.display='none';});
+  ['p-ini','p-juego','p-reg','p-tut'].forEach(function(x){var el=document.getElementById(x);if(el)el.style.display='none';});
   var el=document.getElementById(id);if(el){el.style.display='flex';el.style.flexDirection='column';}
 }
 document.getElementById('btnJugar').onclick=function(){ir('p-juego');G.init(render);};
@@ -853,6 +1679,7 @@ document.getElementById('btnMenu').onclick=function(){document.getElementById('m
 document.getElementById('mcCont').onclick=function(){document.getElementById('mmenu').style.display='none';};
 document.getElementById('mcNuevo').onclick=function(){document.getElementById('mmenu').style.display='none';G.reset();};
 document.getElementById('mcReg').onclick=function(){document.getElementById('mmenu').style.display='none';desdeJuego=true;ir('p-reg');};
+document.getElementById('mcTut').onclick=function(){document.getElementById('mmenu').style.display='none';document.getElementById('btnTutIni').onclick();};
 document.getElementById('mmenu').onclick=function(ev){if(ev.target===this)this.style.display='none';};
 document.getElementById('envCancel').onclick=function(){document.getElementById('menv').style.display='none';};
 </script>
